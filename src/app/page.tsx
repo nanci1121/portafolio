@@ -1,11 +1,12 @@
 
+import { HeroSection } from '@/components/hero-section';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { SkillsShowcase } from '@/components/skills-showcase';
 import { ProjectCard } from '@/components/project-card';
 import { Button } from '@/components/ui/button';
 import { projects, skills, contactInfo } from '@/lib/data';
-import { Mail, Linkedin, Github } from 'lucide-react';
+import { Mail, Linkedin, Github, Briefcase, Award, Sparkles, CheckCircle2 } from 'lucide-react';
 import type { Project, Skill } from '@/lib/data';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -26,57 +27,80 @@ export default async function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section id="home" className="py-20 sm:py-32">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="font-headline text-4xl font-bold tracking-tight text-primary sm:text-6xl lg:text-7xl">
-              Venancio Morales
-            </h1>
-            <p className="mt-4 font-headline text-2xl tracking-tight text-foreground sm:text-4xl">
-              Ingeniero de Software & Desarrollador Full Stack
-            </p>
-            <p className="mt-6 max-w-2xl mx-auto text-lg leading-8 text-muted-foreground">
-              Transformando ideas en soluciones digitales. Más de 5 años de experiencia en desarrollo de software y gestión de infraestructuras.
-            </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
-              <a href="#portfolio">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  Ver proyectos
-                </Button>
-              </a>
-              <a href="#contact">
-                <Button size="lg" variant="outline">
-                  Contactar
-                </Button>
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* Dynamic Hero Section with Video Backdrop and Image Montage */}
+        <HeroSection profileImageUrl={profileImage?.imageUrl} />
 
         {/* About Me Section */}
-        <section id="about" className="bg-card py-20 sm:py-24">
+        <section id="about" className="bg-card/60 backdrop-blur-sm py-20 sm:py-28 border-b border-border/40 relative">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
-              <div className="md:col-span-1 flex justify-center">
-                  {profileImage && <Image
-                    src={profileImage.imageUrl}
-                    alt={profileImage.description}
-                    width={400}
-                    height={400}
-                    className="rounded-full aspect-square object-cover"
-                    data-ai-hint={profileImage.imageHint}
-                  />}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              
+              {/* Profile Portrait Showcase */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative group w-full max-w-[360px] aspect-square">
+                  {/* Decorative Glow */}
+                  <div className="absolute -inset-2 bg-gradient-to-r from-primary to-accent rounded-3xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500" />
+                  
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-2xl bg-card">
+                    {profileImage && (
+                      <Image
+                        src={profileImage.imageUrl}
+                        alt={profileImage.description}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 360px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        data-ai-hint={profileImage.imageHint}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80" />
+                    <div className="absolute bottom-4 left-4 right-4 text-left">
+                      <p className="text-xs uppercase tracking-wider font-semibold text-accent">Ingeniero de Software</p>
+                      <p className="text-lg font-bold text-foreground">Venancio Morales Valle</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="md:col-span-2">
-                <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl text-center md:text-left">
-                  Un experto en tecnología con experiencia práctica
-                </h2>
-                <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                  Soy Venancio Morales, un Ingeniero de Software con una sólida trayectoria de más de 5 años. Mi experiencia en Huayi me ha permitido perfeccionar mis habilidades en el desarrollo de aplicaciones robustas y la optimización de sistemas. Actualmente, me especializo en la administración de aplicaciones y redes, lo que me proporciona una perspectiva integral del ciclo de vida del software, desde el código hasta el despliegue y el mantenimiento.
+
+              {/* Bio & Details */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">Conóceme más</span>
+                  <h2 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-foreground mt-1">
+                    Experiencia técnica sólida y pasión por la innovación
+                  </h2>
+                </div>
+
+                <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
+                  Soy <strong className="text-foreground font-semibold">Venancio Morales</strong>, Ingeniero de Software con más de 5 años de trayectoria práctica. Mi experiencia en Huayi me ha permitido perfeccionar habilidades en el diseño y despliegue de aplicaciones de alta confiabilidad, así como en la optimización de procesos operativos.
                 </p>
-                <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                  Mi pasión es crear soluciones digitales eficientes y escalables. Me mantengo al día con las últimas tecnologías, incluyendo el desarrollo con IA, para ofrecer resultados innovadores y de alta calidad.
+
+                <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
+                  Actualmente integro desarrollo full-stack, DevOps y tecnologías emergentes de Inteligencia Artificial para crear soluciones automatizadas, escalables y con alto impacto de negocio.
                 </p>
+
+                {/* Highlight Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="p-4 rounded-xl bg-background/60 border border-border flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                      <Briefcase className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-foreground">5+ Años de Experiencia</h4>
+                      <p className="text-xs text-muted-foreground mt-0.5">Software robusto, administración de sistemas y redes.</p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background/60 border border-border flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-accent/10 text-accent shrink-0">
+                      <Sparkles className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-foreground">Especialización en IA & Cloud</h4>
+                      <p className="text-xs text-muted-foreground mt-0.5">Modelos LLM, OCR inteligente, Docker y microservicios.</p>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>

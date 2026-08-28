@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "profile-picture",
-      "description": "A portrait of Venancio Morales.",
-      "imageUrl": "/venancio.png",
-      "imageHint": "man portrait"
+      "description": "Retrato profesional de Venancio Morales.",
+      "imageUrl": "/retrato_profesional_inventado.jpg",
+      "imageHint": "man portrait professional"
     }
   ]
 }
