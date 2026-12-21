@@ -1,174 +1,202 @@
-
 import { HeroSection } from '@/components/hero-section';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { SkillsShowcase } from '@/components/skills-showcase';
 import { ProjectCard } from '@/components/project-card';
 import { Button } from '@/components/ui/button';
-import { projects, skills, contactInfo } from '@/lib/data';
-import { Mail, Linkedin, Github, Briefcase, Award, Sparkles, CheckCircle2 } from 'lucide-react';
-import type { Project, Skill } from '@/lib/data';
+import { Badge } from '@/components/ui/badge';
+import {
+  aboutHighlights,
+  aboutParagraphs,
+  contactInfo,
+  featuredProjects,
+  otherProjects,
+  profile,
+  skillGroups,
+} from '@/lib/data';
+import { ArrowUpRight, Bot, FileDown, FlaskConical, Github, Linkedin, Lock, Mail, Server } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+const highlightIcons = [Server, Bot, FlaskConical];
 
-type ProjectWithDescription = Project & {
-  description: string;
-};
-
-export default async function Home() {
-  const profileImage = PlaceHolderImages.find(p => p.id === 'profile-picture');
-  const projectsWithDescriptions: ProjectWithDescription[] = projects.map(project => ({
-    ...project,
-    description: project.fallbackDescription,
-  }));
+export default function Home() {
+  const profileImage = PlaceHolderImages.find((p) => p.id === 'profile-picture');
+  const mailto = `mailto:${contactInfo.email}?subject=${encodeURIComponent('Contacto desde tu portafolio')}`;
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        {/* Dynamic Hero Section with Video Backdrop and Image Montage */}
         <HeroSection profileImageUrl={profileImage?.imageUrl} />
 
-        {/* About Me Section */}
-        <section id="about" className="bg-card/60 backdrop-blur-sm py-20 sm:py-28 border-b border-border/40 relative">
+        {/* Sobre mí */}
+        <section id="about" className="bg-card/60 backdrop-blur-sm py-20 sm:py-28 border-b border-border/40 relative scroll-mt-16">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              
-              {/* Profile Portrait Showcase */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative group w-full max-w-[360px] aspect-square">
-                  {/* Decorative Glow */}
-                  <div className="absolute -inset-2 bg-gradient-to-r from-primary to-accent rounded-3xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500" />
-                  
+              <div className="lg:col-span-4 flex justify-center">
+                <div className="relative w-full max-w-[300px] aspect-square">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-primary to-accent rounded-3xl blur-lg opacity-30" />
                   <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-2xl bg-card">
                     {profileImage && (
                       <Image
                         src={profileImage.imageUrl}
                         alt={profileImage.description}
                         fill
-                        sizes="(max-width: 768px) 100vw, 360px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        data-ai-hint={profileImage.imageHint}
+                        sizes="(max-width: 768px) 100vw, 300px"
+                        className="object-cover"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-4 left-4 right-4 text-left">
-                      <p className="text-xs uppercase tracking-wider font-semibold text-accent">Ingeniero de Software</p>
-                      <p className="text-lg font-bold text-foreground">Venancio Morales Valle</p>
-                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Bio & Details */}
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-8 space-y-6">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary">Conóceme más</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">Sobre mí</span>
                   <h2 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-foreground mt-1">
-                    Experiencia técnica sólida y pasión por la innovación
+                    Del servidor a la interfaz: resuelvo el problema completo
                   </h2>
                 </div>
 
-                <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-                  Soy <strong className="text-foreground font-semibold">Venancio Morales</strong>, Ingeniero de Software con más de 5 años de trayectoria práctica. Mi experiencia en Huayi me ha permitido perfeccionar habilidades en el diseño y despliegue de aplicaciones de alta confiabilidad, así como en la optimización de procesos operativos.
-                </p>
+                {aboutParagraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)} className="text-base sm:text-lg leading-relaxed text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
 
-                <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-                  Actualmente integro desarrollo full-stack, DevOps y tecnologías emergentes de Inteligencia Artificial para crear soluciones automatizadas, escalables y con alto impacto de negocio.
-                </p>
-
-                {/* Highlight Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-xl bg-background/60 border border-border flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
-                      <Briefcase className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-foreground">5+ Años de Experiencia</h4>
-                      <p className="text-xs text-muted-foreground mt-0.5">Software robusto, administración de sistemas y redes.</p>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-background/60 border border-border flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-accent/10 text-accent shrink-0">
-                      <Sparkles className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-foreground">Especialización en IA & Cloud</h4>
-                      <p className="text-xs text-muted-foreground mt-0.5">Modelos LLM, OCR inteligente, Docker y microservicios.</p>
-                    </div>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  {aboutHighlights.map((item, i) => {
+                    const Icon = highlightIcons[i % highlightIcons.length];
+                    return (
+                      <div key={item.title} className="p-4 rounded-xl bg-background/60 border border-border">
+                        <div className="flex items-center gap-2">
+                          <div className="p-1.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <h3 className="font-semibold text-sm text-foreground">{item.title}</h3>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{item.description}</p>
+                      </div>
+                    );
+                  })}
                 </div>
-
               </div>
             </div>
           </div>
         </section>
 
-        {/* Skills Section */}
-        <section id="skills" className="py-20 sm:py-24">
+        {/* Casos de estudio */}
+        <section id="portfolio" className="bg-card py-20 sm:py-24 scroll-mt-16">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-                Mi Stack Tecnológico
+                Casos de estudio
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Mi experiencia abarca una amplia gama de tecnologías y herramientas. Esto me permite adaptarme rápidamente a diferentes entornos y proyectos, garantizando siempre la mejor solución técnica.
-              </p>
-            </div>
-            <SkillsShowcase skills={skills} />
-          </div>
-        </section>
-
-        {/* Portfolio Section */}
-        <section id="portfolio" className="bg-card py-20 sm:py-24">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-                Proyectos Destacados en GitHub
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Cada proyecto es un reflejo de mi compromiso con la calidad y la innovación. Explora mi código y descubre mi enfoque para resolver problemas complejos.
+                Seis proyectos contados como problema, lo que hice y el resultado. La mayoría nació de una necesidad real en el trabajo o en casa.
               </p>
             </div>
             <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-              {projectsWithDescriptions.map((project) => (
-                <ProjectCard key={project.title} project={project} />
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
               ))}
+            </div>
+
+            <div className="mx-auto mt-20 max-w-5xl">
+              <h3 className="font-headline text-2xl font-bold tracking-tight text-foreground text-center">
+                Más herramientas que he construido
+              </h3>
+              <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {otherProjects.map((project) => (
+                  <li key={project.title} className="rounded-xl border border-border bg-background/60 p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="font-semibold text-foreground">{project.title}</h4>
+                      {project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
+                        >
+                          Código <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+                          <Lock className="h-3.5 w-3.5" /> Privado
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">{project.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <Badge key={tech} variant="outline" className="text-[11px] font-normal">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 text-center">
+                <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline">
+                    <Github className="mr-2 h-4 w-4" />
+                    Ver todos mis repositorios
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-20 sm:py-32">
+        {/* Stack */}
+        <section id="skills" className="py-20 sm:py-24 scroll-mt-16">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-                Conéctate conmigo
+                Stack con el que trabajo
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Estoy abierto a nuevas oportunidades y colaboraciones. Si te interesa mi perfil o tienes un proyecto en mente, no dudes en contactarme.
+                Tecnologías que he usado en proyectos propios o en producción, agrupadas por área.
               </p>
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
-                <a href={`mailto:${contactInfo.email}`}>
-                  <Button variant="outline" size="lg">
+            </div>
+            <SkillsShowcase groups={skillGroups} />
+          </div>
+        </section>
+
+        {/* Contacto */}
+        <section id="contact" className="bg-card py-20 sm:py-28 scroll-mt-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+                ¿Hablamos?
+              </h2>
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
+                Si buscas a alguien que entienda tanto el servidor como el código, o quieres llevar IA a tu empresa sin sacar los datos de casa, escríbeme. Respondo en [24–48 h].
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">{profile.location}</p>
+              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href={mailto}>
+                  <Button size="lg">
                     <Mail className="mr-2 h-5 w-5" />
                     {contactInfo.email}
                   </Button>
                 </a>
-                <div className="flex items-center justify-center gap-4">
-                  <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">
-                    <Button variant="ghost" size="icon" aria-label="LinkedIn">
-                      <Linkedin className="h-7 w-7 text-muted-foreground hover:text-primary" />
+                <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" variant="outline">
+                    <Linkedin className="mr-2 h-5 w-5" />
+                    LinkedIn
+                  </Button>
+                </a>
+                {contactInfo.cvUrl && (
+                  <a href={contactInfo.cvUrl} target="_blank" rel="noopener noreferrer">
+                    <Button size="lg" variant="outline">
+                      <FileDown className="mr-2 h-5 w-5" />
+                      Descargar CV
                     </Button>
                   </a>
-                  <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
-                    <Button variant="ghost" size="icon" aria-label="GitHub">
-                      <Github className="h-7 w-7 text-muted-foreground hover:text-primary" />
-                    </Button>
-                  </a>
-                </div>
+                )}
               </div>
             </div>
           </div>

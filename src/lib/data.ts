@@ -1,73 +1,231 @@
-import type { ComponentType, SVGProps } from 'react';
+// Contenido del portafolio. Los textos entre corchetes [ ] son marcadores
+// pendientes de rellenar con datos reales (ver docs/portafolio-iteraciones.md).
 
-export interface Skill {
-  name: string;
-  category: string;
-  iconName: string;
+export interface ProjectLink {
+  label: string;
+  url: string;
 }
 
 export interface Project {
-  repoUrl: string;
+  slug: string;
   title: string;
+  tagline: string;
+  category: string;
+  problem: string;
+  action: string;
+  result: string;
   technologies: string[];
-  fallbackDescription: string;
+  /** Repositorio público principal. Si no hay, el código es privado. */
+  repoUrl?: string;
+  demoUrl?: string;
+  extraLinks?: ProjectLink[];
+  /** Texto que se muestra cuando el código no es público. */
+  privateNote?: string;
+}
+
+export interface MiniProject {
+  title: string;
+  description: string;
+  technologies: string[];
+  repoUrl?: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export const contactInfo = {
   email: process.env.NEXT_PUBLIC_EMAIL || 'mavipi@gmail.com',
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/venancio-morales-valle-ab2b6252',
   github: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/nanci1121',
+  /** Enlace al CV en PDF. Si no está definido, el botón no se muestra. */
+  cvUrl: process.env.NEXT_PUBLIC_CV_URL || '',
 };
 
-export const skills: Skill[] = [
-  { name: 'Java', category: 'Lenguajes', iconName: 'JavaIcon' },
-  { name: 'JavaScript', category: 'Lenguajes', iconName: 'JavaScriptIcon' },
-  { name: 'Python', category: 'Lenguajes', iconName: 'PythonIcon' },
-  { name: 'HTML', category: 'Lenguajes', iconName: 'HtmlIcon' },
-  { name: 'CSS', category: 'Lenguajes', iconName: 'CssIcon' },
-  { name: 'Node.js', category: 'Frameworks y librerías', iconName: 'NodeJsIcon' },
-  { name: 'Flutter', category: 'Frameworks y librerías', iconName: 'FlutterIcon' },
-  { name: 'Android', category: 'Entornos de desarrollo', iconName: 'AndroidIcon' },
-  { name: 'Ansible', category: 'Entornos de desarrollo', iconName: 'AnsibleIcon' },
-  { name: 'Docker', category: 'Infraestructura y DevOps', iconName: 'DockerIcon' },
-  { name: 'Servidores', category: 'Infraestructura y DevOps', iconName: 'ServerIcon' },
-  { name: 'Clientes', category: 'Infraestructura y DevOps', iconName: 'ClientIcon' },
-  { name: 'PostgreSQL', category: 'Bases de datos', iconName: 'PostgreSqlIcon' },
-  { name: 'Git', category: 'Control de versiones', iconName: 'GitIcon' },
-  { name: 'RESTful APIs', category: 'Trabajo con APIs', iconName: 'RestApiIcon' },
-  { name: 'WebSockets', category: 'Trabajo con APIs', iconName: 'WebSocketIcon' },
-  { name: 'IA', category: 'Nube y tecnologías emergentes', iconName: 'AiIcon' },
+export const profile = {
+  name: 'Venancio Morales',
+  fullName: 'Venancio Morales Valle',
+  role: 'Ingeniero de sistemas y desarrollador full-stack',
+  location: '[Ciudad], Cataluña · presencial, híbrido o remoto',
+  valueProposition:
+    'Automatizo la operación de empresas con software a medida e IA que se ejecuta en local: sin sacar los datos de la red y sobre la infraestructura que ya tienen.',
+  summary:
+    'Más de 5 años en Huayi administrando servidores, red, copias de seguridad y correo, y construyendo las herramientas que el equipo usa a diario: control documental con firma y auditoría, extracción de facturas con LLM o respuestas de correo asistidas.',
+};
+
+export const heroStats = [
+  { value: '5+ años', label: 'sistemas y desarrollo' },
+  { value: '25', label: 'repos públicos en GitHub' },
 ];
 
-export const projects: Project[] = [
+export const aboutParagraphs = [
+  'Soy Venancio Morales. Como [puesto] en Huayi ([año de inicio]–actualidad) me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
+  'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En 2026 terminé el [nombre del máster] de BIG School con FacturaIA como proyecto final.',
+  'Busco un puesto de [DevOps / ingeniero de plataforma / desarrollador full-stack] donde unir sistemas, desarrollo e IA aplicada.',
+];
+
+export const aboutHighlights = [
   {
+    title: 'Sistemas en producción',
+    description: 'Linux y Windows Server, Proxmox Backup Server, Exchange 2019, UniFi Protect y copias de seguridad.',
+  },
+  {
+    title: 'IA que no sale de tu red',
+    description: 'Ollama, RAG con pgvector y ChromaDB, servidores MCP y agentes guiados por reglas de negocio.',
+  },
+  {
+    title: 'Software con pruebas',
+    description: 'Tests unitarios, de integración y BDD con Cucumber, CI en GitHub Actions y despliegue con Docker.',
+  },
+];
+
+export const featuredProjects: Project[] = [
+  {
+    slug: 'facturaia',
+    title: 'FacturaIA',
+    tagline: 'Facturas que se registran solas y responden preguntas',
+    category: 'Proyecto final de máster · Full-stack + IA',
+    problem:
+      'Autónomos y pymes copian a mano emisor, importe y fecha de cada PDF, y después no pueden preguntar a sus propios datos en qué se les va el dinero.',
+    action:
+      'Diseñé y construí una plataforma en TypeScript (React, Express, Prisma y PostgreSQL) que extrae los datos del PDF con un LLM intercambiable (Groq, Minimax u Ollama en local), clasifica gastos e ingresos y responde en lenguaje natural con RAG. Incluye roles de administrador, contable y usuario, Docker y CI/CD.',
+    result:
+      'Registrar una factura pasa de teclearla a revisar lo que ha extraído la IA ([X min → Y s] por factura). Proyecto final del máster, calificado con [nota].',
+    technologies: ['TypeScript', 'React', 'Express', 'Prisma', 'PostgreSQL', 'RAG', 'Docker'],
+    repoUrl: 'https://github.com/nanci1121/TFM-facturas-ts',
+  },
+  {
+    slug: 'normflow',
+    title: 'NormFlow',
+    tagline: 'Control documental con aprobaciones, firma y auditoría',
+    category: 'Gestión de calidad (QMS) · Full-stack',
+    problem:
+      'Un sistema de calidad exige demostrar qué versión de cada procedimiento está vigente, quién la aprobó y cuándo. Con carpetas compartidas y correos eso no se puede probar.',
+    action:
+      'Desarrollé un monorepo con API en Fastify, Prisma y PostgreSQL y frontend en React: ciclo borrador → revisión → aprobado → obsoleto, flujos de aprobación por categoría en orden estricto, firma electrónica registrada, documentos de acceso restringido y cuatro roles. Tests unitarios, de integración y funcionales en GitHub Actions.',
+    result:
+      'Cada cambio queda trazado (quién, qué y cuándo) y la auditoría se exporta directamente. [Nº de documentos o usuarios si está en uso en Huayi].',
+    technologies: ['TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'GitHub Actions'],
     repoUrl: 'https://github.com/nanci1121/normflow',
-    title: 'normflow',
-    technologies: ['TypeScript', 'Next.js', 'React'],
-    fallbackDescription: 'Plataforma para la gestión y flujo normativo y documental (Normative + Flow), facilitando la organización y trazabilidad de procesos.',
   },
   {
+    slug: 'domotica',
+    title: 'Domótica local con Home Assistant',
+    tagline: 'Una casa que avisa sin depender de la nube',
+    category: 'IoT · Automatización · Python',
+    problem:
+      'Aparatos de cinco fabricantes, cada uno con su app y su nube: nadie sabía cuándo acababa la lavadora, quién entraba por la puerta ni qué sensor se había quedado sin pila.',
+    action:
+      'Lo integré todo en Home Assistant: red Zigbee propia (Zigbee2MQTT con ConBee II), ESP32 con ESPHome como proxy Bluetooth y mando de infrarrojos, sensores Tuya BLE en local parcheando la integración, cerradura Nuki por MQTT y cámaras Tapo que graban en un NAS Synology. Además escribí una CLI en Python (REST y WebSocket) y una integración propia para Meteocat.',
+    result:
+      '39 automatizaciones en producción: aviso por Telegram y Alexa al terminar los electrodomésticos, foto al abrir la puerta y alerta de pila baja. Los sensores Bluetooth funcionan sin internet y toda la configuración está versionada en Git y documentada en Obsidian.',
+    technologies: ['Home Assistant', 'Zigbee2MQTT', 'ESPHome', 'MQTT', 'Python', 'YAML'],
+    extraLinks: [{ label: 'Integración Meteocat', url: 'https://github.com/nanci1121/meteocat-custom' }],
+    privateNote: 'Configuración en repositorio privado (contiene datos de la vivienda)',
+  },
+  {
+    slug: 'exchange-ia',
+    title: 'Asistente de correo con IA local',
+    tagline: 'Borradores de respuesta sin que el correo salga de la empresa',
+    category: 'IA aplicada · RAG · MCP',
+    problem:
+      'Contestar consultas repetidas en Exchange consume horas cada semana, y los servicios de IA en la nube no son una opción con correo corporativo.',
+    action:
+      'Construí un asistente que lee el buzón de Exchange 2019, busca en la documentación interna con RAG (pgvector) y propone un borrador con un LLM local (Llama 3 o Qwen en Ollama). Expuse la lógica de Exchange como servidor MCP para reutilizarla desde otros agentes. Interfaz web en FastAPI y despliegue con Docker.',
+    result:
+      'Los borradores se generan sin que ningún correo salga de la red. [X % de borradores enviados sin cambios / X h ahorradas a la semana].',
+    technologies: ['Python', 'FastAPI', 'Ollama', 'pgvector', 'MCP', 'Exchange', 'Docker'],
+    repoUrl: 'https://github.com/nanci1121/conexion_exchange_ia',
+    extraLinks: [{ label: 'Versión con servidor MCP', url: 'https://github.com/nanci1121/correo_exchange_ia_ollama' }],
+  },
+  {
+    slug: 'invoice-audit-agent',
+    title: 'Invoice Audit Agent',
+    tagline: 'Un agente que audita facturas con reglas editables',
+    category: 'Agentes de IA · Python',
+    problem:
+      'Extraer los datos de una factura no basta: el contable necesita saber si es correcta, si un precio se ha disparado y qué contarle a dirección.',
+    action:
+      'Diseñé un agente con FastAPI, PostgreSQL y Ollama (qwen2.5:3b) cuyo comportamiento se define en reglas y flujos en Markdown versionados: validar factura, detectar anomalías de precio o consumo y generar KPIs para dirección. Todo corre en Docker, con tests que verifican la carga de reglas.',
+    result:
+      'Cambiar una regla de auditoría es editar un Markdown, sin tocar código, y ninguna factura sale del equipo.',
+    technologies: ['Python', 'FastAPI', 'Ollama', 'PostgreSQL', 'Chart.js', 'Docker'],
     repoUrl: 'https://github.com/nanci1121/TFM-Invoice-Intelligence',
-    title: 'TFM-Invoice-Intelligence',
-    technologies: ['Python', 'IA', 'Procesamiento Documental'],
-    fallbackDescription: 'Trabajo de Fin de Máster centrado en la extracción, categorización y análisis inteligente de facturas mediante modelos de IA.',
   },
   {
-    repoUrl: 'https://github.com/nanci1121/invoice-analyzer',
-    title: 'invoice-analyzer',
-    technologies: ['JavaScript', 'Node.js', 'OCR'],
-    fallbackDescription: 'Herramienta para el análisis automatizado, clasificación y validación de datos en facturas y documentos contables.',
+    slug: 'audiolector',
+    title: 'AudioLector',
+    tagline: 'De libro electrónico a audiolibro, también sin conexión',
+    category: 'Aplicación web · Python',
+    problem:
+      'Convertir un libro electrónico en audiolibro exige herramientas de pago o scripts frágiles que fallan con el primer PDF mal formado.',
+    action:
+      'Desarrollé una aplicación FastAPI que extrae y limpia el texto de EPUB, PDF y TXT y lo sintetiza con tres motores intercambiables: Google TTS, voces neuronales de Edge o pyttsx3 sin red. La conversión corre en segundo plano con progreso y biblioteca de audios.',
+    result:
+      '139 tests automatizados que no necesitan internet, y conversión completa sin conexión con el motor local.',
+    technologies: ['Python', 'FastAPI', 'pytest', 'TTS', 'ffmpeg'],
+    privateNote: 'Código en mi Gitea privado, disponible bajo petición',
+  },
+];
+
+export const otherProjects: MiniProject[] = [
+  {
+    title: 'Reinicio de cámaras UniFi Protect',
+    description: 'API y web con login que reinicia las cámaras en bloque o una a una y registra cada acceso en PostgreSQL.',
+    technologies: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
+    repoUrl: 'https://github.com/nanci1121/unifi-camera-reset-api',
   },
   {
-    repoUrl: 'https://github.com/nanci1121/seguimiento_facturas',
-    title: 'seguimiento_facturas',
-    technologies: ['Python', 'TypeScript', 'Visualización de Datos'],
-    fallbackDescription: 'Sistema de seguimiento y control de facturas con visualización gráfica interactiva de la evolución de gastos.',
+    title: 'Copias USB para Proxmox Backup Server',
+    description: 'Copias entre discos USB por UUID con rsync o rclone en paralelo y aviso al móvil con ntfy al terminar.',
+    technologies: ['Bash', 'rclone', 'Proxmox'],
+    repoUrl: 'https://github.com/nanci1121/copias_USBs',
   },
   {
+    title: 'Visor PST portátil',
+    description: 'Lee archivos PST de Outlook desde el navegador; se distribuye como un único .exe que no requiere instalación.',
+    technologies: ['Python', 'Outlook', 'PyInstaller'],
+    repoUrl: 'https://github.com/nanci1121/pst-viewer-portable',
+  },
+  {
+    title: 'App Entradas',
+    description: 'Servidor de gestión de entradas con autenticación JWT, tiempo real con Socket.IO y PostgreSQL, dockerizado.',
+    technologies: ['Node.js', 'Express', 'Socket.IO', 'PostgreSQL'],
+    repoUrl: 'https://github.com/nanci1121/app_entradas',
+  },
+  {
+    title: 'Gmail Attachment Downloader',
+    description: 'Web para descargar adjuntos de Gmail por etiqueta con OAuth2, progreso en tiempo real y varias cuentas.',
+    technologies: ['Python', 'FastAPI', 'Gmail API'],
     repoUrl: 'https://github.com/nanci1121/projectoGmail',
-    title: 'projectoGmail',
-    technologies: ['Python', 'Gmail API', 'Automatización'],
-    fallbackDescription: 'Automatización e integración con la API de Gmail para la gestión eficiente de correos, extracción de datos y flujos automatizados.',
   },
+  {
+    title: 'Invoice Analyzer',
+    description: 'Aplicación de escritorio con KPIs y gráficas de gasto por proveedor; SQLite local y builds para Linux y Windows.',
+    technologies: ['Electron', 'React', 'Recharts', 'SQLite'],
+    repoUrl: 'https://github.com/nanci1121/invoice-analyzer',
+  },
+  {
+    title: 'Pedidos con arquitectura limpia',
+    description: 'Microservicio de pedidos con DDD y arquitectura hexagonal: dominio, casos de uso, puertos y tests de aceptación.',
+    technologies: ['TypeScript', 'Fastify', 'DDD'],
+    repoUrl: 'https://github.com/nanci1121/clean-orders-ts',
+  },
+  {
+    title: 'Servidor de agentes en Mac mini',
+    description: 'Agente con RAG sobre ChromaDB que diagnostica la red, controla Home Assistant y dispara flujos de n8n.',
+    technologies: ['Python', 'ChromaDB', 'n8n', 'Home Assistant'],
+  },
+];
+
+export const skillGroups: SkillGroup[] = [
+  { category: 'Lenguajes', items: ['TypeScript', 'Python', 'JavaScript', 'SQL', 'Bash', 'PowerShell'] },
+  { category: 'Backend y APIs', items: ['Node.js', 'Fastify', 'Express', 'FastAPI', 'Flask', 'Prisma', 'REST', 'WebSockets'] },
+  { category: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Electron'] },
+  { category: 'IA aplicada', items: ['Ollama', 'RAG', 'pgvector', 'ChromaDB', 'MCP', 'n8n'] },
+  { category: 'Datos', items: ['PostgreSQL', 'SQLite', 'MongoDB'] },
+  { category: 'Sistemas e infraestructura', items: ['Docker', 'Linux (Debian)', 'Proxmox Backup Server', 'Exchange 2019', 'UniFi', 'GitHub Actions', 'Gitea'] },
+  { category: 'IoT y domótica', items: ['Home Assistant', 'Zigbee2MQTT', 'ESPHome', 'MQTT', 'ESP32'] },
+  { category: 'Calidad', items: ['Vitest', 'pytest', 'Cucumber (BDD)', 'DDD', 'Arquitectura hexagonal'] },
 ];
