@@ -7,6 +7,7 @@ Proceso en tres iteraciones: auditoría, reescritura con Problema → Acción �
 - **GitHub (`nanci1121`, 25 repos públicos):** TFM-facturas-ts (FacturaIA), normflow, TFM-Invoice-Intelligence, conexion_exchange_ia, correo_exchange_ia_ollama, meteocat-custom, unifi-camera-reset-api, copias_USBs, pst-viewer-portable, app_entradas, projectoGmail, invoice-analyzer, seguimiento_facturas, clean-orders-ts, transcripcion_audio_texto, gestor-discos-usb, CorreosPowershell, apagadoProgramado, y otros de curso (miproyecto-git, server-socket.io-postgresql, ProgamarConGoUnServidor…).
 - **Gitea privado:** home_assistant_config, configuracion_minimac (Hermes), lector-libro-electronicos, pc-msiGF75Thin9SC-debian (Centro de Seguridad GTK4), xiaomi-tv (fork), portafolio.
 - **Carpetas locales sin repo:** cybersecurity_lab, masterclass-ddd, openClaw-docker, N8N, FlightFinder-main (proyecto de curso), google-litert-lm.
+- **`~/Documentos` (resto):** homelab Proxmox (`02_Infraestructura_Servidores/Proxmox`, repo privado `proxmox-docs`, 44 commits) → añadido como primer caso de estudio; AudioLector pasa a la lista compacta. Formación DAM (`01_Proyectos_Archivados/Dam`) → marcador en «Sobre mí». Ejercicios de BIG School (clean architecture, TaskManager) y cursos → no se muestran.
 - **Excluidos:** carnet-conducir (documentos personales), N8N y openClaw-docker (contienen credenciales en claro), harness-deepseek y miTV (código de terceros), web_3d (copia antigua del portafolio).
 
 ## Iteración 1 · Auditoría
@@ -49,6 +50,7 @@ Debilidades del portafolio publicado:
 | Hero y contacto | `[Ciudad]` |
 | Sobre mí | `[año de inicio]` en Huayi (puesto: técnico de sistemas, ya rellenado) |
 | Sobre mí | `[nombre del máster]` de BIG School |
+| Sobre mí | `[CFGS de Desarrollo de Aplicaciones Multiplataforma, centro y año]` |
 | Sobre mí | `[DevOps / ingeniero de plataforma / desarrollador full-stack]`: el puesto que buscas |
 | FacturaIA | `[X min → Y s]` por factura y `[nota]` del TFM |
 | NormFlow | `[Nº de documentos o usuarios si está en uso en Huayi]` |

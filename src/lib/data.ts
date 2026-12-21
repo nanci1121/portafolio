@@ -61,14 +61,14 @@ export const heroStats = [
 
 export const aboutParagraphs = [
   'Soy Venancio Morales. Como técnico de sistemas en Huayi ([año de inicio]–actualidad) me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
-  'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En 2026 terminé el [nombre del máster] de BIG School con FacturaIA como proyecto final.',
+  'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En casa aplico lo mismo: un homelab con dos nodos Proxmox, monitorización y SIEM. En 2026 terminé el [nombre del máster] de BIG School con FacturaIA como proyecto final; antes cursé [CFGS de Desarrollo de Aplicaciones Multiplataforma, centro y año].',
   'Busco un puesto de [DevOps / ingeniero de plataforma / desarrollador full-stack] donde unir sistemas, desarrollo e IA aplicada.',
 ];
 
 export const aboutHighlights = [
   {
     title: 'Sistemas en producción',
-    description: 'Linux y Windows Server, Proxmox Backup Server, Exchange 2019, UniFi Protect y copias de seguridad.',
+    description: 'Proxmox VE, Linux y Windows Server, Exchange 2019, UniFi Protect, Zabbix, Wazuh y copias 3-2-1.',
   },
   {
     title: 'IA que no sale de tu red',
@@ -81,6 +81,20 @@ export const aboutHighlights = [
 ];
 
 export const featuredProjects: Project[] = [
+  {
+    slug: 'homelab',
+    title: 'Homelab con Proxmox',
+    tagline: 'Infraestructura autoalojada, monitorizada y con copias 3-2-1',
+    category: 'Sistemas · Virtualización · Seguridad',
+    problem:
+      'Fotos, documentos, contraseñas, domótica y repositorios repartidos en nubes de terceros, sin monitorización ni copias capaces de sobrevivir a un disco roto o a un ransomware.',
+    action:
+      'Monté un clúster de dos nodos Proxmox VE con 16 contenedores LXC y máquinas virtuales: Gitea, Vaultwarden, Immich, Paperless-ngx, Home Assistant, AdGuard Home con DNS redundante y Caddy como proxy inverso con TLS automático. Añadí monitorización con Zabbix (SNMPv3 para el NAS), SIEM con Wazuh y VPN autoalojada con NetBird, y automaticé actualizaciones y comprobaciones con scripts en Bash y Python sobre la API de Proxmox.',
+    result:
+      'Copias diarias al NAS, en un SSD local y semanalmente en un disco desconectado; los servicios internos no se publican fuera de la LAN y cada alerta de Zabbix o Wazuh llega al móvil por Telegram o ntfy. Cada servicio tiene su informe en un repositorio versionado.',
+    technologies: ['Proxmox VE', 'LXC', 'Caddy', 'Zabbix', 'Wazuh', 'NetBird', 'Bash', 'Python'],
+    privateNote: 'Documentación en repositorio privado (contiene la topología de la red)',
+  },
   {
     slug: 'facturaia',
     title: 'FacturaIA',
@@ -153,23 +167,14 @@ export const featuredProjects: Project[] = [
     technologies: ['Python', 'FastAPI', 'Ollama', 'PostgreSQL', 'Chart.js', 'Docker'],
     repoUrl: 'https://github.com/nanci1121/TFM-Invoice-Intelligence',
   },
-  {
-    slug: 'audiolector',
-    title: 'AudioLector',
-    tagline: 'De libro electrónico a audiolibro, también sin conexión',
-    category: 'Aplicación web · Python',
-    problem:
-      'Convertir un libro electrónico en audiolibro exige herramientas de pago o scripts frágiles que fallan con el primer PDF mal formado.',
-    action:
-      'Desarrollé una aplicación FastAPI que extrae y limpia el texto de EPUB, PDF y TXT y lo sintetiza con tres motores intercambiables: Google TTS, voces neuronales de Edge o pyttsx3 sin red. La conversión corre en segundo plano con progreso y biblioteca de audios.',
-    result:
-      '139 tests automatizados que no necesitan internet, y conversión completa sin conexión con el motor local.',
-    technologies: ['Python', 'FastAPI', 'pytest', 'TTS', 'ffmpeg'],
-    privateNote: 'Código en mi Gitea privado, disponible bajo petición',
-  },
 ];
 
 export const otherProjects: MiniProject[] = [
+  {
+    title: 'AudioLector',
+    description: 'Convierte EPUB, PDF y TXT en MP3 con tres motores de voz intercambiables, uno sin conexión; 139 tests que no necesitan internet.',
+    technologies: ['Python', 'FastAPI', 'pytest', 'TTS'],
+  },
   {
     title: 'Reinicio de cámaras UniFi Protect',
     description: 'API y web con login que reinicia las cámaras en bloque o una a una y registra cada acceso en PostgreSQL.',
@@ -225,7 +230,7 @@ export const skillGroups: SkillGroup[] = [
   { category: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Electron'] },
   { category: 'IA aplicada', items: ['Ollama', 'RAG', 'pgvector', 'ChromaDB', 'MCP', 'n8n'] },
   { category: 'Datos', items: ['PostgreSQL', 'SQLite', 'MongoDB'] },
-  { category: 'Sistemas e infraestructura', items: ['Docker', 'Linux (Debian)', 'Proxmox Backup Server', 'Exchange 2019', 'UniFi', 'GitHub Actions', 'Gitea'] },
+  { category: 'Sistemas e infraestructura', items: ['Proxmox VE', 'LXC', 'Docker', 'Linux (Debian)', 'Proxmox Backup Server', 'Caddy', 'Zabbix', 'Wazuh', 'NetBird', 'Exchange 2019', 'UniFi', 'GitHub Actions', 'Gitea'] },
   { category: 'IoT y domótica', items: ['Home Assistant', 'Zigbee2MQTT', 'ESPHome', 'MQTT', 'ESP32'] },
   { category: 'Calidad', items: ['Vitest', 'pytest', 'Cucumber (BDD)', 'DDD', 'Arquitectura hexagonal'] },
 ];
