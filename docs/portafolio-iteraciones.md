@@ -33,7 +33,7 @@ Debilidades del portafolio publicado:
 
 **Nota de la iteración 2: 6,5/10** (mirada de reclutador técnico):
 
-- El titular seguía diciendo «software full-stack» cuando la mitad de los proyectos son de sistemas: no diferencia. → Rol definitivo: **«Ingeniero de sistemas y desarrollador full-stack»**, propuesta centrada en *IA que no saca los datos de la red*.
+- El titular seguía diciendo «software full-stack» cuando la mitad de los proyectos son de sistemas: no diferencia. → Rol definitivo: **«Técnico de sistemas y desarrollador full-stack»**, propuesta centrada en *IA que no saca los datos de la red*.
 - Resultados vagos («mejora la eficiencia»). → Cada resultado usa un hecho comprobable (39 automatizaciones, 139 tests, auditoría exportable, ningún correo sale de la red) o un **marcador [ ]** explícito cuando falta la métrica.
 - Ocho tarjetas largas cansan y repiten «facturas». → **6 casos de estudio** + **8 herramientas** en formato compacto; seguimiento_facturas pasa a quedarse fuera.
 - Los iconos del stack no aportan y había tecnologías sin respaldo. → Stack agrupado en 8 áreas con etiquetas, sin Flutter/Android/Ansible/Java.
@@ -47,7 +47,7 @@ Debilidades del portafolio publicado:
 | Dónde | Marcador |
 |---|---|
 | Hero y contacto | `[Ciudad]` |
-| Sobre mí | `[puesto]` en Huayi y `[año de inicio]` |
+| Sobre mí | `[año de inicio]` en Huayi (puesto: técnico de sistemas, ya rellenado) |
 | Sobre mí | `[nombre del máster]` de BIG School |
 | Sobre mí | `[DevOps / ingeniero de plataforma / desarrollador full-stack]`: el puesto que buscas |
 | FacturaIA | `[X min → Y s]` por factura y `[nota]` del TFM |

@@ -3,11 +3,11 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 const description =
-  'Ingeniero de sistemas y desarrollador full-stack. Automatizo la operación de empresas con software a medida e IA que se ejecuta en local.';
+  'Técnico de sistemas y desarrollador full-stack. Automatizo la operación de empresas con software a medida e IA que se ejecuta en local.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://portafolio.moralesluna.com'),
-  title: 'Venancio Morales · Ingeniero de sistemas y desarrollador full-stack',
+  title: 'Venancio Morales · Técnico de sistemas y desarrollador full-stack',
   description,
   openGraph: {
     title: 'Venancio Morales · Sistemas, desarrollo e IA local',

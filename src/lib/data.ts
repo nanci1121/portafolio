@@ -46,7 +46,7 @@ export const contactInfo = {
 export const profile = {
   name: 'Venancio Morales',
   fullName: 'Venancio Morales Valle',
-  role: 'Ingeniero de sistemas y desarrollador full-stack',
+  role: 'Técnico de sistemas y desarrollador full-stack',
   location: '[Ciudad], Cataluña · presencial, híbrido o remoto',
   valueProposition:
     'Automatizo la operación de empresas con software a medida e IA que se ejecuta en local: sin sacar los datos de la red y sobre la infraestructura que ya tienen.',
@@ -60,7 +60,7 @@ export const heroStats = [
 ];
 
 export const aboutParagraphs = [
-  'Soy Venancio Morales. Como [puesto] en Huayi ([año de inicio]–actualidad) me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
+  'Soy Venancio Morales. Como técnico de sistemas en Huayi ([año de inicio]–actualidad) me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
   'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En 2026 terminé el [nombre del máster] de BIG School con FacturaIA como proyecto final.',
   'Busco un puesto de [DevOps / ingeniero de plataforma / desarrollador full-stack] donde unir sistemas, desarrollo e IA aplicada.',
 ];
