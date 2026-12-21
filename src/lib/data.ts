@@ -1,5 +1,4 @@
-// Contenido del portafolio. Los textos entre corchetes [ ] son marcadores
-// pendientes de rellenar con datos reales (ver docs/portafolio-iteraciones.md).
+// Contenido del portafolio (ver docs/portafolio-iteraciones.md).
 
 export interface ProjectLink {
   label: string;
@@ -47,7 +46,7 @@ export const profile = {
   name: 'Venancio Morales',
   fullName: 'Venancio Morales Valle',
   role: 'Técnico de sistemas y desarrollador full-stack',
-  location: '[Ciudad], Cataluña · presencial, híbrido o remoto',
+  location: 'Barcelona · presencial, híbrido o remoto',
   valueProposition:
     'Automatizo la operación de empresas con software a medida e IA que se ejecuta en local: sin sacar los datos de la red y sobre la infraestructura que ya tienen.',
   summary:
@@ -60,9 +59,9 @@ export const heroStats = [
 ];
 
 export const aboutParagraphs = [
-  'Soy Venancio Morales. Como técnico de sistemas en Huayi ([año de inicio]–actualidad) me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
-  'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En casa aplico lo mismo: un homelab con dos nodos Proxmox, monitorización y SIEM. En 2026 terminé el [nombre del máster] de BIG School con FacturaIA como proyecto final; antes cursé [CFGS de Desarrollo de Aplicaciones Multiplataforma, centro y año].',
-  'Busco un puesto de [DevOps / ingeniero de plataforma / desarrollador full-stack] donde unir sistemas, desarrollo e IA aplicada.',
+  'Soy Venancio Morales. Trabajo en Huayi desde 1996 y desde 2021 como técnico de sistemas: me ocupo de lo que mantiene una empresa en marcha: servidores Linux y Windows, red, cámaras, copias de seguridad y Exchange. Cuando una tarea se repite, la convierto en una herramienta.',
+  'Así nacieron una API para reiniciar en bloque las cámaras UniFi Protect, un sistema de copias para Proxmox Backup Server que avisa al móvil y un asistente que redacta respuestas de correo con un LLM local. En casa aplico lo mismo: un homelab con dos nodos Proxmox, monitorización y SIEM. En 2026 terminé el Máster de Desarrollo con IA de BIG School con un agente de auditoría de facturas como proyecto final; antes cursé el CFGS de Desarrollo de Aplicaciones Multiplataforma en el Institut Obert de Catalunya (2023).',
+  'Busco un puesto de DevOps o full-stack donde unir sistemas, desarrollo e IA aplicada.',
 ];
 
 export const aboutHighlights = [
@@ -99,13 +98,13 @@ export const featuredProjects: Project[] = [
     slug: 'facturaia',
     title: 'FacturaIA',
     tagline: 'Facturas que se registran solas y responden preguntas',
-    category: 'Proyecto final de máster · Full-stack + IA',
+    category: 'Full-stack + IA',
     problem:
       'Autónomos y pymes copian a mano emisor, importe y fecha de cada PDF, y después no pueden preguntar a sus propios datos en qué se les va el dinero.',
     action:
       'Diseñé y construí una plataforma en TypeScript (React, Express, Prisma y PostgreSQL) que extrae los datos del PDF con un LLM intercambiable (Groq, Minimax u Ollama en local), clasifica gastos e ingresos y responde en lenguaje natural con RAG. Incluye roles de administrador, contable y usuario, Docker y CI/CD.',
     result:
-      'Registrar una factura pasa de teclearla a revisar lo que ha extraído la IA ([X min → Y s] por factura). Proyecto final del máster, calificado con [nota].',
+      'Registrar una factura pasa de teclearla a revisar lo que ha extraído la IA, y los datos se pueden consultar en lenguaje natural.',
     technologies: ['TypeScript', 'React', 'Express', 'Prisma', 'PostgreSQL', 'RAG', 'Docker'],
     repoUrl: 'https://github.com/nanci1121/TFM-facturas-ts',
   },
@@ -119,7 +118,7 @@ export const featuredProjects: Project[] = [
     action:
       'Desarrollé un monorepo con API en Fastify, Prisma y PostgreSQL y frontend en React: ciclo borrador → revisión → aprobado → obsoleto, flujos de aprobación por categoría en orden estricto, firma electrónica registrada, documentos de acceso restringido y cuatro roles. Tests unitarios, de integración y funcionales en GitHub Actions.',
     result:
-      'Cada cambio queda trazado (quién, qué y cuándo) y la auditoría se exporta directamente. [Nº de documentos o usuarios si está en uso en Huayi].',
+      'Cada cambio queda trazado (quién, qué y cuándo) y la auditoría se exporta directamente. Proyecto personal, en desarrollo.',
     technologies: ['TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'GitHub Actions'],
     repoUrl: 'https://github.com/nanci1121/normflow',
   },
@@ -139,31 +138,30 @@ export const featuredProjects: Project[] = [
     privateNote: 'Configuración en repositorio privado (contiene datos de la vivienda)',
   },
   {
-    slug: 'exchange-ia',
-    title: 'Asistente de correo con IA local',
-    tagline: 'Borradores de respuesta sin que el correo salga de la empresa',
-    category: 'IA aplicada · RAG · MCP',
+    slug: 'gmail-downloader',
+    title: 'Gmail Attachment Downloader',
+    tagline: 'Adjuntos de Gmail directos a Paperless-ngx',
+    category: 'Automatización · Python',
     problem:
-      'Contestar consultas repetidas en Exchange consume horas cada semana, y los servicios de IA en la nube no son una opción con correo corporativo.',
+      'Facturas y documentos llegan como adjuntos de Gmail y archivarlos a mano, uno a uno, es lento y acaba olvidándose.',
     action:
-      'Construí un asistente que lee el buzón de Exchange 2019, busca en la documentación interna con RAG (pgvector) y propone un borrador con un LLM local (Llama 3 o Qwen en Ollama). Expuse la lógica de Exchange como servidor MCP para reutilizarla desde otros agentes. Interfaz web en FastAPI y despliegue con Docker.',
+      'Aplicación web en FastAPI con OAuth2 que descarga en bloque los adjuntos de Gmail por etiqueta.',
     result:
-      'Los borradores se generan sin que ningún correo salga de la red. [X % de borradores enviados sin cambios / X h ahorradas a la semana].',
-    technologies: ['Python', 'FastAPI', 'Ollama', 'pgvector', 'MCP', 'Exchange', 'Docker'],
-    repoUrl: 'https://github.com/nanci1121/conexion_exchange_ia',
-    extraLinks: [{ label: 'Versión con servidor MCP', url: 'https://github.com/nanci1121/correo_exchange_ia_ollama' }],
+      'La uso para alimentar automáticamente mi instancia de Paperless-ngx con facturas y documentos. Incluye tests con pytest y CI en GitHub Actions.',
+    technologies: ['Python', 'FastAPI', 'OAuth2', 'Gmail API', 'pytest', 'GitHub Actions'],
+    repoUrl: 'https://github.com/nanci1121/projectoGmail',
   },
   {
     slug: 'invoice-audit-agent',
     title: 'Invoice Audit Agent',
     tagline: 'Un agente que audita facturas con reglas editables',
-    category: 'Agentes de IA · Python',
+    category: 'Trabajo de Fin de Máster · Agentes de IA',
     problem:
       'Extraer los datos de una factura no basta: el contable necesita saber si es correcta, si un precio se ha disparado y qué contarle a dirección.',
     action:
-      'Diseñé un agente con FastAPI, PostgreSQL y Ollama (qwen2.5:3b) cuyo comportamiento se define en reglas y flujos en Markdown versionados: validar factura, detectar anomalías de precio o consumo y generar KPIs para dirección. Todo corre en Docker, con tests que verifican la carga de reglas.',
+      'Agente de auditoría de facturas con IA (FastAPI, PostgreSQL, Docker). Por defecto funciona 100 % en local con Ollama (qwen2.5:3b), así los datos no salen de la empresa. Si se prefiere más velocidad, se puede cambiar a Gemini u OpenAI con un solo ajuste.',
     result:
-      'Cambiar una regla de auditoría es editar un Markdown, sin tocar código, y ninguna factura sale del equipo.',
+      'Procesa cada factura en menos de 5 s, con más de un 90 % de precisión en la extracción, y además valida, genera KPIs y detecta anomalías. Trabajo de Fin de Máster en BIG School.',
     technologies: ['Python', 'FastAPI', 'Ollama', 'PostgreSQL', 'Chart.js', 'Docker'],
     repoUrl: 'https://github.com/nanci1121/TFM-Invoice-Intelligence',
   },
@@ -200,10 +198,10 @@ export const otherProjects: MiniProject[] = [
     repoUrl: 'https://github.com/nanci1121/app_entradas',
   },
   {
-    title: 'Gmail Attachment Downloader',
-    description: 'Web para descargar adjuntos de Gmail por etiqueta con OAuth2, progreso en tiempo real y varias cuentas.',
-    technologies: ['Python', 'FastAPI', 'Gmail API'],
-    repoUrl: 'https://github.com/nanci1121/projectoGmail',
+    title: 'Asistente de correo Exchange con IA local',
+    description: 'Propone borradores de respuesta con un LLM en Ollama y RAG sobre la documentación interna; la lógica de Exchange se expone como servidor MCP.',
+    technologies: ['Python', 'FastAPI', 'Ollama', 'pgvector', 'MCP'],
+    repoUrl: 'https://github.com/nanci1121/conexion_exchange_ia',
   },
   {
     title: 'Invoice Analyzer',

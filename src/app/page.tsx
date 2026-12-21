@@ -173,7 +173,7 @@ export default function Home() {
                 ¿Hablamos?
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Si buscas a alguien que entienda tanto el servidor como el código, o quieres llevar IA a tu empresa sin sacar los datos de casa, escríbeme. Respondo en [24–48 h].
+                Si buscas a alguien que entienda tanto el servidor como el código, o quieres llevar IA a tu empresa sin sacar los datos de casa, escríbeme. Respondo en 48–72 h.
               </p>
               <p className="mt-2 text-sm text-muted-foreground">{profile.location}</p>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

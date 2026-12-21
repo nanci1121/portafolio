@@ -43,17 +43,6 @@ Debilidades del portafolio publicado:
 
 **Nota estimada de la versión definitiva: 8/10**; sube a 9 al rellenar los marcadores con métricas reales y añadir una demo o capturas.
 
-## Marcadores pendientes
+## Marcadores
 
-| Dónde | Marcador |
-|---|---|
-| Hero y contacto | `[Ciudad]` |
-| Sobre mí | `[año de inicio]` en Huayi (puesto: técnico de sistemas, ya rellenado) |
-| Sobre mí | `[nombre del máster]` de BIG School |
-| Sobre mí | `[CFGS de Desarrollo de Aplicaciones Multiplataforma, centro y año]` |
-| Sobre mí | `[DevOps / ingeniero de plataforma / desarrollador full-stack]`: el puesto que buscas |
-| FacturaIA | `[X min → Y s]` por factura y `[nota]` del TFM |
-| NormFlow | `[Nº de documentos o usuarios si está en uso en Huayi]` |
-| Asistente de correo | `[X % de borradores enviados sin cambios / X h ahorradas a la semana]` |
-| Contacto | `[24–48 h]` tiempo de respuesta |
-| `.env` | `NEXT_PUBLIC_CV_URL` (el botón de CV no aparece hasta que lo definas) |
+Todos rellenados el 21/12/2026: Barcelona; en Huayi desde 1996 y técnico de sistemas desde 2021; Máster de Desarrollo con IA (BIG School, 2026); CFGS DAM (Institut Obert de Catalunya, 2023); puesto buscado DevOps o full-stack; métricas del TFM (menos de 5 s por factura, más de un 90 % de precisión) en la tarjeta de Invoice Audit Agent, que es el TFM de BIG School; NormFlow marcado como proyecto personal en desarrollo; la tarjeta del asistente Exchange pasa a ser Gmail Attachment Downloader (el asistente queda en la lista compacta); respuesta en 48–72 h. Sigue opcional `NEXT_PUBLIC_CV_URL`.
