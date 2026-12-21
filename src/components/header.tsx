@@ -8,9 +8,9 @@ import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#about', label: 'Sobre Mí' },
-  { href: '#skills', label: 'Habilidades' },
-  { href: '#portfolio', label: 'Portafolio' },
+  { href: '#about', label: 'Sobre mí' },
+  { href: '#portfolio', label: 'Proyectos' },
+  { href: '#skills', label: 'Stack' },
   { href: '#contact', label: 'Contacto' },
 ];
 

@@ -1,61 +1,25 @@
-'use client';
-
-import { useState, useMemo } from 'react';
-import { Input } from './ui/input';
-import { Card, CardHeader, CardTitle } from './ui/card';
-import type { Skill } from '@/lib/data';
-import {
-    JavaIcon, JavaScriptIcon, PythonIcon, HtmlIcon, CssIcon, NodeJsIcon,
-    FlutterIcon, AndroidIcon, AnsibleIcon, DockerIcon, PostgreSqlIcon, GitIcon,
-    RestApiIcon, WebSocketIcon, ServerIcon, ClientIcon, AiIcon
-  } from '@/components/icons';
-
-const iconMap: { [key: string]: React.ComponentType<React.SVGProps<SVGSVGElement>> } = {
-    JavaIcon, JavaScriptIcon, PythonIcon, HtmlIcon, CssIcon, NodeJsIcon,
-    FlutterIcon, AndroidIcon, AnsibleIcon, DockerIcon, PostgreSqlIcon, GitIcon,
-    RestApiIcon, WebSocketIcon, ServerIcon, ClientIcon, AiIcon
-};
-
+import { Badge } from './ui/badge';
+import type { SkillGroup } from '@/lib/data';
 
 interface SkillsShowcaseProps {
-  skills: Skill[];
+  groups: SkillGroup[];
 }
 
-export function SkillsShowcase({ skills }: SkillsShowcaseProps) {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredSkills = useMemo(() => {
-    if (!searchTerm) return skills;
-    return skills.filter(skill =>
-      skill.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      skill.category.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-  }, [searchTerm, skills]);
-
+export function SkillsShowcase({ groups }: SkillsShowcaseProps) {
   return (
-    <div className="mt-16">
-      <div className="mx-auto max-w-md mb-8">
-        <Input
-          type="text"
-          placeholder="Buscar habilidad (e.g., Python, Frameworks)..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full text-base"
-        />
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-        {filteredSkills.map(skill => {
-            const IconComponent = iconMap[skill.iconName];
-            return (
-              <Card key={skill.name} className="flex flex-col items-center justify-center p-4 text-center transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <CardHeader className="p-0">
-                  {IconComponent ? <IconComponent className="w-12 h-12 text-primary mx-auto" /> : null}
-                </CardHeader>
-                <CardTitle className="mt-4 text-base font-medium">{skill.name}</CardTitle>
-              </Card>
-            )
-        })}
-      </div>
+    <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {groups.map((group) => (
+        <div key={group.category} className="rounded-xl border border-border bg-card p-5">
+          <h3 className="font-headline text-sm font-bold uppercase tracking-wider text-primary">{group.category}</h3>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <Badge key={item} variant="secondary" className="font-medium">
+                {item}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

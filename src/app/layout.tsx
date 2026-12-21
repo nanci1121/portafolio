@@ -2,9 +2,21 @@ import type { Metadata } from 'next';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
+const description =
+  'Técnico de sistemas y desarrollador full-stack. Automatizo la operación de empresas con software a medida e IA que se ejecuta en local.';
+
 export const metadata: Metadata = {
-  title: "Venancio's Digital Portfolio",
-  description: 'Software Engineer & Full Stack Developer portfolio for Venancio Morales.',
+  metadataBase: new URL('https://portafolio.moralesluna.com'),
+  title: 'Venancio Morales · Técnico de sistemas y desarrollador full-stack',
+  description,
+  openGraph: {
+    title: 'Venancio Morales · Sistemas, desarrollo e IA local',
+    description,
+    url: 'https://portafolio.moralesluna.com',
+    locale: 'es_ES',
+    type: 'website',
+    images: ['/retrato_profesional_inventado.jpg'],
+  },
 };
 
 export default function RootLayout({
